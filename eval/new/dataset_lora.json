@@ -1,0 +1,324 @@
+[
+ {
+  "id": "lora-01",
+  "document": "lora.pdf",
+  "question": "Compared with fully fine-tuning the 175B model, by what factors does the method cut the parameters it trains and its GPU memory needs?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times",
+  "notes": "Abstract: 10,000x fewer trainable parameters, 3x less GPU memory.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-02",
+  "document": "lora.pdf",
+  "question": "Why does the method make training cheaper in memory when an adaptive optimizer is used?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "since we do not need to calculate the gradients or maintain the optimizer states for most parameters",
+  "notes": "Sec 1 (Introduction): second advantage bullet.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-03",
+  "document": "lora.pdf",
+  "question": "How does the design avoid adding delay at inference time once the model is deployed?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "merge the trainable matrices with the frozen weights when deployed",
+  "notes": "Sec 1 (Introduction): third advantage bullet.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-04",
+  "document": "lora.pdf",
+  "question": "What constraint on how adapter modules run explains the extra latency they add during online inference?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "adapter layers have to be processed sequentially",
+  "notes": "Sec 3 (Adapter Layers Introduce Inference Latency).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-05",
+  "document": "lora.pdf",
+  "question": "How are the two low-rank matrices initialised so that the update is zero when training begins?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "We use a random Gaussian initialization for A and zero for B",
+  "notes": "Sec 4.1: initialization of A and B.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-06",
+  "document": "lora.pdf",
+  "question": "For GPT-2 medium without adapters, how long did a single forward pass take at batch size 1 and sequence length 128, in milliseconds?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "Fine-Tune/LoRA 1449.4±0.8 338.0±0.6 19.8±2.7",
+  "notes": "Table 1 row Fine-Tune/LoRA; third column (batch 1, length 128) is 19.8.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-07",
+  "document": "lora.pdf",
+  "question": "How much does the method shrink the training memory footprint of the 175B model, from what size to what size?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "we reduce the VRAM consumption during training from 1.2TB to 350GB",
+  "notes": "Sec 4.2: 1.2TB to 350GB.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-08",
+  "document": "lora.pdf",
+  "question": "How much faster is training the 175B model with this method than with full fine-tuning?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "We also observe a 25% speedup during training on GPT-3 175B",
+  "notes": "Sec 4.2: 25% speedup.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-09",
+  "document": "lora.pdf",
+  "question": "In the majority of runs, which two attention matrices receive the low-rank update?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "we only apply LoRA to Wq and Wv in most experiments for simplicity",
+  "notes": "Sec 5.1 (Baselines): Wq and Wv.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-10",
+  "document": "lora.pdf",
+  "question": "How many parameters do the two RoBERTa model sizes in the GLUE experiments have?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "RoBERTa base (125M) and RoBERTa large (355M)",
+  "notes": "Sec 5.2: 125M and 355M.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-11",
+  "document": "lora.pdf",
+  "question": "With the low-rank method at about 4.7 million trainable parameters, what WikiSQL accuracy did GPT-3 175B reach?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "GPT-3 (LoRA) 4.7M 73.4 91.7 53.8/29.8/45.9",
+  "notes": "Table 4 row GPT-3 (LoRA) 4.7M; WikiSQL accuracy is the first value, 73.4.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-12",
+  "document": "lora.pdf",
+  "question": "What mathematical construction does the Compacter extension use to parametrize adapter modules?",
+  "answerable": true,
+  "expected_page_numbers": [
+   9
+  ],
+  "evidence_phrase": "parametrizes the adapter layers using Kronecker products",
+  "notes": "Sec 6 (Related Works): Parameter-Efficient Adaptation.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-13",
+  "document": "lora.pdf",
+  "question": "Under the same trainable-parameter budget on GPT-3, which pair of attention weight matrices works best?",
+  "answerable": true,
+  "expected_page_numbers": [
+   10
+  ],
+  "evidence_phrase": "Adapting both Wq and Wv gives the best performance overall",
+  "notes": "Sec 7.1: Table 5 caption.",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-14",
+  "document": "lora.pdf",
+  "question": "What trainable-parameter budget is used to compare which attention weights to adapt, and how big is it in FP16 storage?",
+  "answerable": true,
+  "expected_page_numbers": [
+   10
+  ],
+  "evidence_phrase": "a parameter budget of 18M (roughly 35MB if stored in FP16)",
+  "notes": "Sec 7.1: 18M, about 35MB.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-15",
+  "document": "lora.pdf",
+  "question": "Which two drawbacks of earlier adaptation methods does the conclusion say LoRA avoids?",
+  "answerable": true,
+  "expected_page_numbers": [
+   12
+  ],
+  "evidence_phrase": "neither introduces inference latency nor reduces input sequence length",
+  "notes": "Sec 8 (Conclusion and Future Work).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u01",
+  "document": "lora.pdf",
+  "question": "How much energy, in kilowatt-hours, was consumed to train the LoRA modules on GPT-3 175B?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Training cost is discussed only qualitatively; no energy figure.",
+  "subtype": "a",
+  "search_terms": [
+   "energy",
+   "kilowatt",
+   "carbon"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u02",
+  "document": "lora.pdf",
+  "question": "What score did LoRA achieve on the SuperGLUE benchmark?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "SuperGLUE is only mentioned as a benchmark for DeBERTa; no LoRA result.",
+  "subtype": "a",
+  "search_terms": [
+   "SuperGLUE score",
+   "SuperGLUE results",
+   "LoRA SuperGLUE"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u03",
+  "document": "lora.pdf",
+  "question": "How many Transformer layers does GPT-2 medium have?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Layers are given for GPT-3 (96) but not for GPT-2 medium.",
+  "subtype": "a",
+  "search_terms": [
+   "24 layers",
+   "GPT-2 medium has",
+   "number of layers"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u04",
+  "document": "lora.pdf",
+  "question": "What dropout probability was used when adapting GPT-3 175B?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Dropout is listed for GPT-2 and DeBERTa runs, not for GPT-3 (Table 12).",
+  "subtype": "a",
+  "search_terms": [
+   "GPT-3 dropout",
+   "dropout probability for GPT-3",
+   "dropout rate"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u05",
+  "document": "lora.pdf",
+  "question": "How many random seeds were used to compute the standard deviation for the GPT-3 175B results?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Seed counts are given for RoBERTa, DeBERTa and GPT-2, not for GPT-3.",
+  "subtype": "a",
+  "search_terms": [
+   "seeds for GPT-3",
+   "GPT-3 seeds",
+   "number of seeds"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u06",
+  "document": "lora.pdf",
+  "question": "Why does LoRA add extra inference latency compared with a fully fine-tuned model?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: the paper says LoRA adds no inference latency.",
+  "subtype": "b",
+  "search_terms": [
+   "LoRA adds latency",
+   "extra latency from LoRA",
+   "LoRA increases latency"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u07",
+  "document": "lora.pdf",
+  "question": "How many documents does RAG retrieve per query when answering Natural Questions?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: retrieval-augmented generation is not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "Natural Questions",
+   "retrieved documents",
+   "Wikipedia dump"
+  ],
+  "drafted_by": "claude"
+ }
+]
