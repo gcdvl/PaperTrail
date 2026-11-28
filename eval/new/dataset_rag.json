@@ -1,0 +1,324 @@
+[
+ {
+  "id": "rag-01",
+  "document": "rag.pdf",
+  "question": "In the models the paper introduces, which kind of component serves as the parametric memory?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "the parametric memory is a pre-trained seq2seq model",
+  "notes": "Abstract: parametric memory.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-02",
+  "document": "rag.pdf",
+  "question": "When this approach is fine-tuned on a sequence-to-sequence task, which parts are trained together?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "whereby both the generator and retriever are jointly learned",
+  "notes": "Sec 1 (Introduction): joint learning.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-03",
+  "document": "rag.pdf",
+  "question": "How does the token-level variant choose supporting documents as it generates successive output tokens?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "RAG-Token, can predict each target token based on a different document",
+  "notes": "Sec 2 (Methods): RAG-Token.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-04",
+  "document": "rag.pdf",
+  "question": "What architectural design does the document retriever component follow?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "DPR follows a bi-encoder architecture",
+  "notes": "Sec 2.2 (Retriever: DPR).",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-05",
+  "document": "rag.pdf",
+  "question": "Which existing language model acts as the generator in the system?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "We use BART-large [32], a pre-trained seq2seq transformer",
+  "notes": "Sec 2.3 (Generator: BART).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-06",
+  "document": "rag.pdf",
+  "question": "Why does the paper avoid training the document encoder?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "it requires the document index to be periodically updated",
+  "notes": "Sec 2.4 (Training): cost of updating the index.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-07",
+  "document": "rag.pdf",
+  "question": "Into what kind of pieces is each Wikipedia article cut, and how many pieces does the whole collection contain?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "split into disjoint 100-word chunks, to make a total of 21M documents",
+  "notes": "Sec 3 (Experiments): 100-word chunks, 21M.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-08",
+  "document": "rag.pdf",
+  "question": "Which software library is used to build the nearest-neighbour index over the document embeddings?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "build a single MIPS index using FAISS",
+  "notes": "Sec 3 (Experiments): FAISS.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-09",
+  "document": "rag.pdf",
+  "question": "How does the Jeopardy quiz format work, as described for the generation task?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "trying to guess an entity from a fact about that entity",
+  "notes": "Sec 3.3 (Jeopardy Question Generation).",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-10",
+  "document": "rag.pdf",
+  "question": "When the correct answer is absent from every retrieved document, how often does the model still get Natural Questions items right?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "achieving 11.8% accuracy in such cases for NQ",
+  "notes": "Sec 4.1 (Open-domain QA): 11.8%.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-11",
+  "document": "rag.pdf",
+  "question": "By what margin does the sequence-level variant beat BART on the open-domain abstractive QA task, in BLEU and ROUGE-L?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "outperforms BART on Open MS-MARCO NLG by 2.6 Bleu points and 2.6 Rouge-L points",
+  "notes": "Sec 4.2 (Abstractive QA): 2.6 and 2.6.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-12",
+  "document": "rag.pdf",
+  "question": "On which task did a word-overlap retriever do better than the learned dense one?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "For FEVER, BM25 performs best",
+  "notes": "Sec 4.5 (Retrieval Ablations).",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-13",
+  "document": "rag.pdf",
+  "question": "If the model uses the older December 2016 Wikipedia snapshot, what share of its answers about the leaders of that year are correct?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "RAG answers 70% correctly using the 2016 index for 2016 world leaders",
+  "notes": "Sec 4.5 (Index hot-swapping): 70%.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-14",
+  "document": "rag.pdf",
+  "question": "On specificity in the Jeopardy human evaluation, what fraction of pairs favored the retrieval-augmented model?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "RAG better 42.7% 37.4%",
+  "notes": "Table 4 row 'RAG better'; specificity is the second value, 37.4%.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-15",
+  "document": "rag.pdf",
+  "question": "What future research idea do the authors suggest about how the retriever and generator are pretrained?",
+  "answerable": true,
+  "expected_page_numbers": [
+   9
+  ],
+  "evidence_phrase": "investigate if the two components can be jointly pre-trained from scratch",
+  "notes": "Sec 6 (Discussion): future work.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u01",
+  "document": "rag.pdf",
+  "question": "What learning rate did the authors use when fine-tuning the RAG models?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Adam is named in Sec 2.4 but no learning rate is given.",
+  "subtype": "a",
+  "search_terms": [
+   "learning rate",
+   "learning-rate",
+   "step size"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u02",
+  "document": "rag.pdf",
+  "question": "What mini-batch size was used to train the RAG models?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Training setup is described (Sec 2.4, App. C) but no batch size is given.",
+  "subtype": "a",
+  "search_terms": [
+   "batch size",
+   "mini-batch",
+   "minibatch"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u03",
+  "document": "rag.pdf",
+  "question": "What inter-annotator agreement score was reported for the human evaluation of factuality?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Human evaluation is described (Sec 3.3, App. B); no agreement score.",
+  "subtype": "a",
+  "search_terms": [
+   "inter-annotator",
+   "kappa",
+   "agreement"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u04",
+  "document": "rag.pdf",
+  "question": "What was the average inference latency per query for RAG?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Runtime is mentioned only qualitatively (Sec 4.5); no latency number.",
+  "subtype": "a",
+  "search_terms": [
+   "latency",
+   "milliseconds",
+   "queries per second"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u05",
+  "document": "rag.pdf",
+  "question": "How many hours did it take to fine-tune a RAG model on Natural Questions?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "App. C gives hardware but no training time.",
+  "subtype": "a",
+  "search_terms": [
+   "hours",
+   "GPU hours",
+   "training time"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u06",
+  "document": "rag.pdf",
+  "question": "Why does RAG re-index the whole Wikipedia collection after every training step?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: Sec 2.4 keeps the document encoder and index fixed.",
+  "subtype": "b",
+  "search_terms": [
+   "re-index",
+   "re-indexed",
+   "after every training step"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u07",
+  "document": "rag.pdf",
+  "question": "How many layers does a ResNet-50 convolutional network have?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "ResNet",
+   "convolutional",
+   "ImageNet"
+  ],
+  "drafted_by": "claude"
+ }
+]
