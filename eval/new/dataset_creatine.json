@@ -1,0 +1,324 @@
+[
+ {
+  "id": "creatine-01",
+  "document": "creatine.pdf",
+  "question": "What is the longest duration and highest daily intake of creatine that the abstract says has been shown to be safe?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "short and long-term supplementation (up to 30 g/day for 5 years) is safe and well-tolerated",
+  "notes": "Abstract: 30 g/day for up to 5 years.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-02",
+  "document": "creatine.pdf",
+  "question": "Where is most of the body's creatine stored, and where is the small remainder found?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "skeletal muscle (~95%) with small amounts also found in the brain and testes (~5%)",
+  "notes": "Sec Metabolic role: distribution of body creatine.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-03",
+  "document": "creatine.pdf",
+  "question": "Where in the body, and from which amino acids, is creatine made when it does not come from food?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "synthesized primarily in the liver and kidneys from arginine and glycine",
+  "notes": "Sec Metabolic role: endogenous synthesis.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-04",
+  "document": "creatine.pdf",
+  "question": "How often and for how many days is the rapid loading protocol taken?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "four times daily for 5–7 days",
+  "notes": "Sec Supplementation protocols: loading schedule.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-05",
+  "document": "creatine.pdf",
+  "question": "What can be taken together with creatine to help muscles hold on to more of it?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "Ingesting creatine with carbohydrate or carbohydrate and protein have been reported to more consistently promote greater creatine retention",
+  "notes": "Sec Supplementation protocols: co-ingestion.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-06",
+  "document": "creatine.pdf",
+  "question": "About how many minutes after swallowing monohydrate does plasma concentration reach its highest point?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "levels of creatine typically peak at about 60 min after oral ingestion of creatine monohydrate",
+  "notes": "Sec Bioavailability: plasma peak.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-07",
+  "document": "creatine.pdf",
+  "question": "Why is creatine sold as a powder instead of a ready-made liquid?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "is the main reason that creatine is sold in solid form",
+  "notes": "Sec Bioavailability: stability in solution.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-08",
+  "document": "creatine.pdf",
+  "question": "How might creatine also improve aerobic capacity, according to the paper's list of ergogenic benefits?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "Possible enhancement of aerobic capacity via greater shuttling of ATP from mitochondria",
+  "notes": "Table 1 (Ergogenic value): bullet on aerobic capacity.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-09",
+  "document": "creatine.pdf",
+  "question": "Why do sports governing bodies not prohibit creatine?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "Creatine is found in high amounts in the food supply and therefore its use is not banned by any sport organization",
+  "notes": "Sec Prevalence of use in sport.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-10",
+  "document": "creatine.pdf",
+  "question": "Why does creatine loading cause the body to retain a little extra water?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "creatine monohydrate has osmotic properties that help retain a small amount of water",
+  "notes": "Sec Enhanced tolerance to exercise in the heat: osmotic properties.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-11",
+  "document": "creatine.pdf",
+  "question": "In rodents given creatine before a controlled brain injury, how much was cortical damage reduced?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "ameliorated the extent of cortical damage by 36 to 50%",
+  "notes": "Sec Brain and spinal cord neuroprotection: Sullivan et al.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-12",
+  "document": "creatine.pdf",
+  "question": "In the large neurodegenerative-disease trials reviewed, in which two conditions did creatine give no clinical benefit?",
+  "answerable": true,
+  "expected_page_numbers": [
+   9
+  ],
+  "evidence_phrase": "no clinical benefit on patient outcomes in patients with PD or ALS",
+  "notes": "Sec Neurodegenerative diseases: Bender et al.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-13",
+  "document": "creatine.pdf",
+  "question": "By roughly what percentage can taking the supplement raise the creatine level in the brain?",
+  "answerable": true,
+  "expected_page_numbers": [
+   10
+  ],
+  "evidence_phrase": "creatine supplementation can increase brain creatine content generally by 5 – 15%",
+  "notes": "Sec Aging: brain creatine content.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-14",
+  "document": "creatine.pdf",
+  "question": "Roughly how many studies have been done since creatine became a popular supplement?",
+  "answerable": true,
+  "expected_page_numbers": [
+   11
+  ],
+  "evidence_phrase": "over 1,000 studies have been conducted and billions of servings of creatine have been ingested",
+  "notes": "Sec Safety: over 1,000 studies.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-15",
+  "document": "creatine.pdf",
+  "question": "What does the position stand suggest is the likely purpose of age warnings on creatine product labels?",
+  "answerable": true,
+  "expected_page_numbers": [
+   12
+  ],
+  "evidence_phrase": "perhaps intended to insulate their manufacturers from legal liability",
+  "notes": "Position of the ISSN, item 4: label advisories.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u01",
+  "document": "creatine.pdf",
+  "question": "What is the half-life of creatine in blood plasma?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Plasma creatine peaks at about 60 min (Bioavailability) but no half-life is given.",
+  "subtype": "a",
+  "search_terms": [
+   "half-life",
+   "plasma half-life",
+   "elimination half-life"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u02",
+  "document": "creatine.pdf",
+  "question": "How many players took part in the Greenwood college football study of cramping and injury rates?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The Greenwood study is described (Injury prevention) without a sample size.",
+  "subtype": "a",
+  "search_terms": [
+   "participants in the Greenwood",
+   "Greenwood study participants",
+   "number of football players"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u03",
+  "document": "creatine.pdf",
+  "question": "What daily dose of creatine was given to the marathon runners in the Santos study?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The Santos study is described (Enhanced recovery) as creatine loading; no dose is stated.",
+  "subtype": "a",
+  "search_terms": [
+   "Santos dose",
+   "creatine dose for marathon",
+   "marathon runners received"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u04",
+  "document": "creatine.pdf",
+  "question": "What was the average age of the postmenopausal women in the Chilibeck bone density study?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The Chilibeck study is described (Aging) without participant ages.",
+  "subtype": "a",
+  "search_terms": [
+   "mean age",
+   "average age",
+   "age of participants"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u05",
+  "document": "creatine.pdf",
+  "question": "By how many percent did creatine supplementation lower cholesterol in the studies cited for older adults?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Aging section says creatine may help lower cholesterol but gives no numbers.",
+  "subtype": "a",
+  "search_terms": [
+   "LDL",
+   "percent reduction in cholesterol",
+   "cholesterol reduction"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u06",
+  "document": "creatine.pdf",
+  "question": "Why does the position stand advise that creatine be restricted to adults over 18?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: the stand says creatine is acceptable for younger athletes under conditions.",
+  "subtype": "b",
+  "search_terms": [
+   "only for adults",
+   "adults over 18",
+   "only be used by adults"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u07",
+  "document": "creatine.pdf",
+  "question": "Which optimizer is used to train the denoising U-Net in a diffusion model?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: machine learning is not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "U-Net",
+   "denoising",
+   "optimizer"
+  ],
+  "drafted_by": "claude"
+ }
+]
