@@ -1,0 +1,324 @@
+[
+ {
+  "id": "ddpm-01",
+  "document": "ddpm.pdf",
+  "question": "From which area of physics do the models draw their inspiration?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "inspired by considerations from nonequilibrium thermodynamics",
+  "notes": "Abstract: origin of the model class.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-02",
+  "document": "ddpm.pdf",
+  "question": "On unconditional CIFAR10, which values of the two standard sample-quality metrics does the paper report as its headline result?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17",
+  "notes": "Abstract: IS 9.46, FID 3.17.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-03",
+  "document": "ddpm.pdf",
+  "question": "How does the introduction describe what a diffusion model is?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "a parameterized Markov chain trained using variational inference to produce samples matching the data after finite time",
+  "notes": "Sec 1 (Introduction): definition of a diffusion model.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-04",
+  "document": "ddpm.pdf",
+  "question": "What does the diffusion process do to an image, in the direction opposite to sampling?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "gradually adds noise to the data in the opposite direction of sampling until signal is destroyed",
+  "notes": "Sec 1 (Introduction): the forward process.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-05",
+  "document": "ddpm.pdf",
+  "question": "How are the divergence terms of the improved training bound evaluated, and what do they replace?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "they can be calculated in a Rao-Blackwellized fashion with closed form expressions instead of high variance Monte Carlo estimates",
+  "notes": "Sec 2 (Background): closed-form KL terms.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-06",
+  "document": "ddpm.pdf",
+  "question": "Why can the term comparing the final noisy sample with the prior be dropped from training?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "the approximate posterior q has no learnable parameters, so LT is a constant during training and can be ignored",
+  "notes": "Sec 3.1 (Forward process and LT).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-07",
+  "document": "ddpm.pdf",
+  "question": "What happened when the authors considered predicting the clean image instead of the noise?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "we found this to lead to worse sample quality early in our experiments",
+  "notes": "Sec 3.2: x0 prediction.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-08",
+  "document": "ddpm.pdf",
+  "question": "Why do the authors fix the chain length at 1000 for every experiment?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "so that the number of neural network evaluations needed during sampling matches previous work",
+  "notes": "Sec 4 (Experiments): choice of T.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-09",
+  "document": "ddpm.pdf",
+  "question": "Which network architecture represents the reverse process?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "we use a U-Net backbone similar to an unmasked PixelCNN++",
+  "notes": "Sec 4 (Experiments): architecture.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-10",
+  "document": "ddpm.pdf",
+  "question": "What FID does the CIFAR10 model get when measured against the held-out split instead of the training images?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "when we compute it with respect to the test set, the score is 5.24",
+  "notes": "Sec 4.1 (Sample quality): test-set FID.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-11",
+  "document": "ddpm.pdf",
+  "question": "What FID did the class-conditional BigGAN model reach on CIFAR10 in the paper's comparison table?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "BigGAN [3] 9.22 14.73",
+  "notes": "Table 1 conditional row for BigGAN; FID is the second value, 14.73.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-12",
+  "document": "ddpm.pdf",
+  "question": "For the CIFAR10 model with the highest-quality samples, what are the rate and distortion in bits per dimension?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "a rate of 1.78 bits/dim and a distortion of 1.97 bits/dim",
+  "notes": "Sec 4.3 (Progressive coding): rate and distortion.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-13",
+  "document": "ddpm.pdf",
+  "question": "What happens if the reverse-process variances are learned instead of fixed?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "leads to unstable training and poorer sample quality compared to fixed variances",
+  "notes": "Sec 4.2: ablation on learned variances.",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-14",
+  "document": "ddpm.pdf",
+  "question": "In progressive generation, which kind of image content is produced early and which late?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "Large scale image features appear first and details appear last",
+  "notes": "Sec 4.3: progressive generation.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-15",
+  "document": "ddpm.pdf",
+  "question": "Which attribute is not smoothly varied in the CelebA-HQ interpolations?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "smoothly vary attributes such as pose, skin tone, hairstyle, expression and background, but not eyewear",
+  "notes": "Sec 4.4 (Interpolation).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u01",
+  "document": "ddpm.pdf",
+  "question": "What FID did the model reach on the 256x256 CelebA-HQ dataset?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "FID is reported for CIFAR10 and LSUN only; CelebA-HQ appears in samples and interpolations.",
+  "subtype": "a",
+  "search_terms": [
+   "CelebA-HQ FID",
+   "FID on CelebA-HQ",
+   "CelebA-HQ FID score"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u02",
+  "document": "ddpm.pdf",
+  "question": "What Inception score did the model obtain on LSUN Bedroom?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Inception scores are reported for CIFAR10 only; LSUN gets FID.",
+  "subtype": "a",
+  "search_terms": [
+   "LSUN Inception score",
+   "Inception score on LSUN",
+   "LSUN Bedroom Inception"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u03",
+  "document": "ddpm.pdf",
+  "question": "How many images are in the CelebA-HQ training set used for the experiments?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Dataset sizes are not given; datasets are described as standard.",
+  "subtype": "a",
+  "search_terms": [
+   "30,000",
+   "CelebA-HQ training set",
+   "training images"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u04",
+  "document": "ddpm.pdf",
+  "question": "What FID did the variant that predicts the clean image directly achieve in the ablation?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Sec 3.2 says x0 prediction gave worse early sample quality but gives no numbers; Table 2 has no such row.",
+  "subtype": "a",
+  "search_terms": [
+   "x0 prediction FID",
+   "predicting x0 FID",
+   "FID for x0 prediction"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u05",
+  "document": "ddpm.pdf",
+  "question": "Over how many independent training runs were the standard deviations in the CIFAR10 table computed?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The table shows plus/minus values but the number of runs is not stated.",
+  "subtype": "a",
+  "search_terms": [
+   "random seeds",
+   "independent runs",
+   "number of runs"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u06",
+  "document": "ddpm.pdf",
+  "question": "Why do the authors learn the forward process variances as trainable parameters in their final model?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: the variances are fixed to constants (Sec 3.1 and Sec 4).",
+  "subtype": "b",
+  "search_terms": [
+   "learn the forward process variances",
+   "trainable forward process variances",
+   "learned forward variances"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u07",
+  "document": "ddpm.pdf",
+  "question": "What rank does LoRA use when adapting the query and value matrices of GPT-3?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: low-rank adaptation is not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "LoRA",
+   "rank decomposition",
+   "GPT-3"
+  ],
+  "drafted_by": "claude"
+ }
+]
