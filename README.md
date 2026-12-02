@@ -183,6 +183,16 @@ verified by the author with a checker that tests evidence phrases against the ex
 There is no second human labeller; a single-labeller consistency check is used instead.
 The set is small and most papers are ML papers, so results carry wide confidence intervals.
 
+### Evaluation set limitations
+- The original set has 66 items on 3 papers. A second set of 110 items on 5 further papers
+  (4 machine-learning papers and 1 nutrition review) is being added, so the paper mix is narrow.
+- The second set's questions and evidence phrases were drafted with AI assistance. The author checked
+  them with a script that verifies each evidence phrase against the extracted text and its chunks,
+  plus manual spot-checks against the PDFs.
+- There is no second human labeller. Instead the author re-labels a random 20% blind, at least
+  7 days later, and reports that self-consistency (one person over time, not agreement between people).
+- Both sets are small, so every reported rate comes with a confidence interval.
+
 ---
 
 ## Tests
