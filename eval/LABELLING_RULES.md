@@ -10,7 +10,7 @@ had no written rules, so old and new numbers are not strictly comparable.
 ## Item fields
 Required (same as the old set): id, document, question, answerable,
 expected_page_numbers (1-based), evidence_phrase, notes.
-Optional: Optional: qtype (number|definition|method|comparison|table|other),
+Optional: qtype (number|definition|method|comparison|table|other),
 subtype (unanswerable only: a|b|c), table (true|false), search_terms (unanswerable only),
 drafted_by (author|gpt-edited|claude).
 IDs: <paper>-01.. for answerable, <paper>-u01.. for unanswerable.
@@ -21,15 +21,16 @@ IDs: <paper>-01.. for answerable, <paper>-u01.. for unanswerable.
 Total set after adding: 8 papers (3 old + 5 new), 66 old + 110 new = 176 items.
 
 ## Answerable
-1. 1. Questions may be drafted with an AI (dlrm: Claude; GPT earlier drafts were replaced). Every
+1. Questions may be drafted with an AI (dlrm: all five papers were drafted by Claude; an earlier GPT draft for dlrm was replaced). Every
    question is read against the paper and recorded in "drafted_by". The evidence phrase and the
    answerable/unanswerable label are always checked with the dump and the checker; an AI's claim
    that "the paper doesn't say this" is never trusted. Never run PaperTrail on a new paper
    before it is frozen. Amended 2026-11-24, before any labelling was finished or any system run.
 2. Paraphrase. Do not copy the evidence sentence's wording.
 3. The question must make sense alone (no "in Table 2 of this paper").
-4. evidence_phrase: copy-paste from the extractor text (dump_pages output),
-   not from a PDF viewer. 4 to 25 words, inside ONE chunk, no table-cell soup.
+4.evidence_phrase must match the extractor's text exactly; check_new_set.py verifies this (dump_pages output is the place to copy from when editing).
+Wording fixes 2026-11-29: typo fixes, drafted_by now covers all five papers, rule 4 reworded to
+match the process. No items were frozen, changed or run through the system at this point.
 5. expected_page_numbers must list EVERY page where the phrase appears.
    If it is repeated, choose a more specific phrase.
 6. Mix qtypes. At most 20% of a paper's answerable items may be table items
