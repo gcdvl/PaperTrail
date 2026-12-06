@@ -1,19 +1,5 @@
 [
  {
-  "id": "dlrm-01",
-  "document": "dlrm.pdf",
-  "question": "Which deep learning frameworks does the released DLRM code support?",
-  "answerable": true,
-  "expected_page_numbers": [
-   1
-  ],
-  "evidence_phrase": "provide its implementation in both PyTorch and Caffe2 frameworks",
-  "notes": "Abstract: frameworks of the implementation.",
-  "qtype": "other",
-  "table": false,
-  "drafted_by": "claude"
- },
- {
   "id": "dlrm-02",
   "document": "dlrm.pdf",
   "question": "What kind of representation does an embedding assign to each category of a categorical feature?",
@@ -770,20 +756,6 @@
   "drafted_by": "claude"
  },
  {
-  "id": "lora-10",
-  "document": "lora.pdf",
-  "question": "How many parameters do the two RoBERTa model sizes in the GLUE experiments have?",
-  "answerable": true,
-  "expected_page_numbers": [
-   7
-  ],
-  "evidence_phrase": "RoBERTa base (125M) and RoBERTa large (355M)",
-  "notes": "Sec 5.2: 125M and 355M.",
-  "qtype": "number",
-  "table": false,
-  "drafted_by": "claude"
- },
- {
   "id": "lora-11",
   "document": "lora.pdf",
   "question": "With the low-rank method at about 4.7 million trainable parameters, what WikiSQL accuracy did GPT-3 175B reach?",
@@ -1022,34 +994,6 @@
   "drafted_by": "claude"
  },
  {
-  "id": "ddpm-05",
-  "document": "ddpm.pdf",
-  "question": "How are the divergence terms of the improved training bound evaluated, and what do they replace?",
-  "answerable": true,
-  "expected_page_numbers": [
-   3
-  ],
-  "evidence_phrase": "they can be calculated in a Rao-Blackwellized fashion with closed form expressions instead of high variance Monte Carlo estimates",
-  "notes": "Sec 2 (Background): closed-form KL terms.",
-  "qtype": "method",
-  "table": false,
-  "drafted_by": "claude"
- },
- {
-  "id": "ddpm-06",
-  "document": "ddpm.pdf",
-  "question": "Why can the term comparing the final noisy sample with the prior be dropped from training?",
-  "answerable": true,
-  "expected_page_numbers": [
-   3
-  ],
-  "evidence_phrase": "the approximate posterior q has no learnable parameters, so LT is a constant during training and can be ignored",
-  "notes": "Sec 3.1 (Forward process and LT).",
-  "qtype": "other",
-  "table": false,
-  "drafted_by": "claude"
- },
- {
   "id": "ddpm-07",
   "document": "ddpm.pdf",
   "question": "What happened when the authors considered predicting the clean image instead of the noise?",
@@ -1059,20 +1003,6 @@
   ],
   "evidence_phrase": "we found this to lead to worse sample quality early in our experiments",
   "notes": "Sec 3.2: x0 prediction.",
-  "qtype": "other",
-  "table": false,
-  "drafted_by": "claude"
- },
- {
-  "id": "ddpm-08",
-  "document": "ddpm.pdf",
-  "question": "Why do the authors fix the chain length at 1000 for every experiment?",
-  "answerable": true,
-  "expected_page_numbers": [
-   5
-  ],
-  "evidence_phrase": "so that the number of neural network evaluations needed during sampling matches previous work",
-  "notes": "Sec 4 (Experiments): choice of T.",
   "qtype": "other",
   "table": false,
   "drafted_by": "claude"
@@ -1088,20 +1018,6 @@
   "evidence_phrase": "we use a U-Net backbone similar to an unmasked PixelCNN++",
   "notes": "Sec 4 (Experiments): architecture.",
   "qtype": "method",
-  "table": false,
-  "drafted_by": "claude"
- },
- {
-  "id": "ddpm-10",
-  "document": "ddpm.pdf",
-  "question": "What FID does the CIFAR10 model get when measured against the held-out split instead of the training images?",
-  "answerable": true,
-  "expected_page_numbers": [
-   5
-  ],
-  "evidence_phrase": "when we compute it with respect to the test set, the score is 5.24",
-  "notes": "Sec 4.1 (Sample quality): test-set FID.",
-  "qtype": "number",
   "table": false,
   "drafted_by": "claude"
  },

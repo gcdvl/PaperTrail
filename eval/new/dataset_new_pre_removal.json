@@ -1,0 +1,1612 @@
+[
+ {
+  "id": "dlrm-01",
+  "document": "dlrm.pdf",
+  "question": "Which deep learning frameworks does the released DLRM code support?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "provide its implementation in both PyTorch and Caffe2 frameworks",
+  "notes": "Abstract: frameworks of the implementation.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-02",
+  "document": "dlrm.pdf",
+  "question": "What kind of representation does an embedding assign to each category of a categorical feature?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "embeddings map each category to a dense representation in an abstract space",
+  "notes": "Sec 2.1.1: what an embedding does.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-03",
+  "document": "dlrm.pdf",
+  "question": "What degree of feature crossing do factorization machines add to a plain linear predictor?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "incorporate second-order interactions into a linear model",
+  "notes": "Sec 2.1.3: factorization machines.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-04",
+  "document": "dlrm.pdf",
+  "question": "How does DLRM prepare continuous input features before they interact with the embedded categorical ones?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "continuous features will be transformed by an MLP (which we call the bottom or dense MLP)",
+  "notes": "Sec 2.2: bottom MLP.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-05",
+  "document": "dlrm.pdf",
+  "question": "Between which items does DLRM compute dot products to capture feature interactions?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "taking the dot product between all pairs of embedding vectors and processed dense features",
+  "notes": "Sec 2.2: interaction operator.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-06",
+  "document": "dlrm.pdf",
+  "question": "Why can't the large embedding tables simply be handled with data parallelism?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "The size of the embeddings makes it prohibitive to use data parallelism since it requires replicating large embeddings on every device",
+  "notes": "Sec 3: reason for model parallelism on embeddings.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-07",
+  "document": "dlrm.pdf",
+  "question": "Besides interactions across different feature vectors, which interactions does a Deep and Cross network also generate that DLRM does not?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "also produce cross-terms between elements within the same feature vector",
+  "notes": "Sec 2.3: comparison with Deep and Cross.",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-08",
+  "document": "dlrm.pdf",
+  "question": "Which Caffe2 operator is used for the fully connected layers of the MLPs in DLRM?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "Caffe2 SparseLengthSum FC BatchMatMul CrossEntropy",
+  "notes": "Table 1 row for Caffe2; answer is FC.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-09",
+  "document": "dlrm.pdf",
+  "question": "Which operator carries out the exchange of embedding results among devices in the authors' parallel implementation?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "personalized all-to-all communication is implemented using the butterfly shuffle operator",
+  "notes": "Sec 3: butterfly shuffle.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-10",
+  "document": "dlrm.pdf",
+  "question": "What kinds of datasets does the released implementation supply for experiments?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "supplies three types of data sets: random, synthetic and public data sets",
+  "notes": "Sec 4: random, synthetic, public.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-11",
+  "document": "dlrm.pdf",
+  "question": "What concern about sharing a real dataset motivates generating synthetic categorical indices from distributions?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "we would not like to share it for privacy purposes",
+  "notes": "Sec 4.2: privacy reason.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-12",
+  "document": "dlrm.pdf",
+  "question": "How many numeric and how many categorical fields does each Criteo click-log record have?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "Each data set contains 13 continuous and 26 categorical features",
+  "notes": "Sec 4.3: 13 continuous, 26 categorical.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-13",
+  "document": "dlrm.pdf",
+  "question": "Roughly how many click records does the Kaggle version of the Criteo ad data hold, and over how many days?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "contains approximately 45 million samples over 7 days",
+  "notes": "Sec 4.3: about 45 million samples, 7 days.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-14",
+  "document": "dlrm.pdf",
+  "question": "How many GPUs, and which model, were in the Big Basin server used for the experiments?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "eight Nvidia Tesla V100 16GB GPUs",
+  "notes": "Sec 5: hardware.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-15",
+  "document": "dlrm.pdf",
+  "question": "For the sample model with 8 categorical and 512 continuous features run in Caffe2, how long did it take on a CPU versus a GPU?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "runs in around 256 seconds on the CPU and 62 seconds on the GPU",
+  "notes": "Sec 5.2: 256 s CPU, 62 s GPU.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u01",
+  "document": "dlrm.pdf",
+  "question": "What learning rate did the authors use for SGD and Adagrad when training DLRM on the Criteo Ad Kaggle data?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "SGD and Adagrad are named in Sec 5.1 but no learning rate value is given.",
+  "subtype": "a",
+  "search_terms": [
+   "learning rate",
+   "step size",
+   "learning-rate"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u02",
+  "document": "dlrm.pdf",
+  "question": "What area under the ROC curve did DLRM reach on the Criteo Ad Kaggle dataset?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Sec 5.1 reports accuracy curves only; no AUC.",
+  "subtype": "a",
+  "search_terms": [
+   "AUC",
+   "area under the curve",
+   "ROC curve"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u03",
+  "document": "dlrm.pdf",
+  "question": "What accuracy did DLRM reach on the Criteo Ad Terabyte dataset?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Terabyte is described in Sec 4.3; accuracy is evaluated on Kaggle only.",
+  "subtype": "a",
+  "search_terms": [
+   "Terabyte accuracy",
+   "accuracy on the Terabyte",
+   "Terabyte results"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u04",
+  "document": "dlrm.pdf",
+  "question": "How many rows does each embedding table have in the model trained on the Criteo Ad Kaggle data?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Only the embedding dimension (16) is given for the Kaggle models.",
+  "subtype": "a",
+  "search_terms": [
+   "rows per embedding table",
+   "embedding table size",
+   "Kaggle embedding table"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u05",
+  "document": "dlrm.pdf",
+  "question": "What speedup did the combined model- and data-parallel scheme achieve as more GPUs were added?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Sec 3 says its detailed performance study is future work.",
+  "subtype": "a",
+  "search_terms": [
+   "speedup",
+   "scaling efficiency",
+   "strong scaling"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u06",
+  "document": "dlrm.pdf",
+  "question": "Which recurrent layer does DLRM use to model the order of a user's previous clicks?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: DLRM has no recurrent layer.",
+  "subtype": "b",
+  "search_terms": [
+   "LSTM",
+   "recurrent layer",
+   "GRU"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "dlrm-u07",
+  "document": "dlrm.pdf",
+  "question": "How many attention heads does the base Transformer use in its encoder?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "attention heads",
+   "multi-head",
+   "encoder"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-01",
+  "document": "rag.pdf",
+  "question": "In the models the paper introduces, which kind of component serves as the parametric memory?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "the parametric memory is a pre-trained seq2seq model",
+  "notes": "Abstract: parametric memory.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-02",
+  "document": "rag.pdf",
+  "question": "When this approach is fine-tuned on a sequence-to-sequence task, which parts are trained together?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "whereby both the generator and retriever are jointly learned",
+  "notes": "Sec 1 (Introduction): joint learning.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-03",
+  "document": "rag.pdf",
+  "question": "How does the token-level variant choose supporting documents as it generates successive output tokens?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "RAG-Token, can predict each target token based on a different document",
+  "notes": "Sec 2 (Methods): RAG-Token.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-04",
+  "document": "rag.pdf",
+  "question": "What architectural design does the document retriever component follow?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "DPR follows a bi-encoder architecture",
+  "notes": "Sec 2.2 (Retriever: DPR).",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-05",
+  "document": "rag.pdf",
+  "question": "Which existing language model acts as the generator in the system?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "We use BART-large [32], a pre-trained seq2seq transformer",
+  "notes": "Sec 2.3 (Generator: BART).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-06",
+  "document": "rag.pdf",
+  "question": "Why does the paper avoid training the document encoder?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "it requires the document index to be periodically updated",
+  "notes": "Sec 2.4 (Training): cost of updating the index.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-07",
+  "document": "rag.pdf",
+  "question": "Into what kind of pieces is each Wikipedia article cut, and how many pieces does the whole collection contain?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "split into disjoint 100-word chunks, to make a total of 21M documents",
+  "notes": "Sec 3 (Experiments): 100-word chunks, 21M.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-08",
+  "document": "rag.pdf",
+  "question": "Which software library is used to build the nearest-neighbour index over the document embeddings?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "build a single MIPS index using FAISS",
+  "notes": "Sec 3 (Experiments): FAISS.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-09",
+  "document": "rag.pdf",
+  "question": "How does the Jeopardy quiz format work, as described for the generation task?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "trying to guess an entity from a fact about that entity",
+  "notes": "Sec 3.3 (Jeopardy Question Generation).",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-10",
+  "document": "rag.pdf",
+  "question": "When the correct answer is absent from every retrieved document, how often does the model still get Natural Questions items right?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "achieving 11.8% accuracy in such cases for NQ",
+  "notes": "Sec 4.1 (Open-domain QA): 11.8%.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-11",
+  "document": "rag.pdf",
+  "question": "By what margin does the sequence-level variant beat BART on the open-domain abstractive QA task, in BLEU and ROUGE-L?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "outperforms BART on Open MS-MARCO NLG by 2.6 Bleu points and 2.6 Rouge-L points",
+  "notes": "Sec 4.2 (Abstractive QA): 2.6 and 2.6.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-12",
+  "document": "rag.pdf",
+  "question": "On which task did a word-overlap retriever do better than the learned dense one?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "For FEVER, BM25 performs best",
+  "notes": "Sec 4.5 (Retrieval Ablations).",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-13",
+  "document": "rag.pdf",
+  "question": "If the model uses the older December 2016 Wikipedia snapshot, what share of its answers about the leaders of that year are correct?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "RAG answers 70% correctly using the 2016 index for 2016 world leaders",
+  "notes": "Sec 4.5 (Index hot-swapping): 70%.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-14",
+  "document": "rag.pdf",
+  "question": "On specificity in the Jeopardy human evaluation, what fraction of pairs favored the retrieval-augmented model?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "RAG better 42.7% 37.4%",
+  "notes": "Table 4 row 'RAG better'; specificity is the second value, 37.4%.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-15",
+  "document": "rag.pdf",
+  "question": "What future research idea do the authors suggest about how the retriever and generator are pretrained?",
+  "answerable": true,
+  "expected_page_numbers": [
+   9
+  ],
+  "evidence_phrase": "investigate if the two components can be jointly pre-trained from scratch",
+  "notes": "Sec 6 (Discussion): future work.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u01",
+  "document": "rag.pdf",
+  "question": "What learning rate did the authors use when fine-tuning the RAG models?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Adam is named in Sec 2.4 but no learning rate is given.",
+  "subtype": "a",
+  "search_terms": [
+   "learning rate",
+   "learning-rate",
+   "step size"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u02",
+  "document": "rag.pdf",
+  "question": "What mini-batch size was used to train the RAG models?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Training setup is described (Sec 2.4, App. C) but no batch size is given.",
+  "subtype": "a",
+  "search_terms": [
+   "batch size",
+   "mini-batch",
+   "minibatch"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u03",
+  "document": "rag.pdf",
+  "question": "What inter-annotator agreement score was reported for the human evaluation of factuality?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Human evaluation is described (Sec 3.3, App. B); no agreement score.",
+  "subtype": "a",
+  "search_terms": [
+   "inter-annotator",
+   "kappa",
+   "agreement"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u04",
+  "document": "rag.pdf",
+  "question": "What was the average inference latency per query for RAG?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Runtime is mentioned only qualitatively (Sec 4.5); no latency number.",
+  "subtype": "a",
+  "search_terms": [
+   "latency",
+   "milliseconds",
+   "queries per second"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u05",
+  "document": "rag.pdf",
+  "question": "How many hours did it take to fine-tune a RAG model on Natural Questions?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "App. C gives hardware but no training time.",
+  "subtype": "a",
+  "search_terms": [
+   "hours",
+   "GPU hours",
+   "training time"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u06",
+  "document": "rag.pdf",
+  "question": "Why does RAG re-index the whole Wikipedia collection after every training step?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: Sec 2.4 keeps the document encoder and index fixed.",
+  "subtype": "b",
+  "search_terms": [
+   "re-index",
+   "re-indexed",
+   "after every training step"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "rag-u07",
+  "document": "rag.pdf",
+  "question": "How many layers does a ResNet-50 convolutional network have?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "ResNet",
+   "convolutional",
+   "ImageNet"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-01",
+  "document": "lora.pdf",
+  "question": "Compared with fully fine-tuning the 175B model, by what factors does the method cut the parameters it trains and its GPU memory needs?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times",
+  "notes": "Abstract: 10,000x fewer trainable parameters, 3x less GPU memory.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-02",
+  "document": "lora.pdf",
+  "question": "Why does the method make training cheaper in memory when an adaptive optimizer is used?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "since we do not need to calculate the gradients or maintain the optimizer states for most parameters",
+  "notes": "Sec 1 (Introduction): second advantage bullet.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-03",
+  "document": "lora.pdf",
+  "question": "How does the design avoid adding delay at inference time once the model is deployed?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "merge the trainable matrices with the frozen weights when deployed",
+  "notes": "Sec 1 (Introduction): third advantage bullet.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-04",
+  "document": "lora.pdf",
+  "question": "What constraint on how adapter modules run explains the extra latency they add during online inference?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "adapter layers have to be processed sequentially",
+  "notes": "Sec 3 (Adapter Layers Introduce Inference Latency).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-05",
+  "document": "lora.pdf",
+  "question": "How are the two low-rank matrices initialised so that the update is zero when training begins?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "We use a random Gaussian initialization for A and zero for B",
+  "notes": "Sec 4.1: initialization of A and B.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-06",
+  "document": "lora.pdf",
+  "question": "For GPT-2 medium without adapters, how long did a single forward pass take at batch size 1 and sequence length 128, in milliseconds?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "Fine-Tune/LoRA 1449.4±0.8 338.0±0.6 19.8±2.7",
+  "notes": "Table 1 row Fine-Tune/LoRA; third column (batch 1, length 128) is 19.8.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-07",
+  "document": "lora.pdf",
+  "question": "How much does the method shrink the training memory footprint of the 175B model, from what size to what size?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "we reduce the VRAM consumption during training from 1.2TB to 350GB",
+  "notes": "Sec 4.2: 1.2TB to 350GB.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-08",
+  "document": "lora.pdf",
+  "question": "How much faster is training the 175B model with this method than with full fine-tuning?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "We also observe a 25% speedup during training on GPT-3 175B",
+  "notes": "Sec 4.2: 25% speedup.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-09",
+  "document": "lora.pdf",
+  "question": "In the majority of runs, which two attention matrices receive the low-rank update?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "we only apply LoRA to Wq and Wv in most experiments for simplicity",
+  "notes": "Sec 5.1 (Baselines): Wq and Wv.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-10",
+  "document": "lora.pdf",
+  "question": "How many parameters do the two RoBERTa model sizes in the GLUE experiments have?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "RoBERTa base (125M) and RoBERTa large (355M)",
+  "notes": "Sec 5.2: 125M and 355M.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-11",
+  "document": "lora.pdf",
+  "question": "With the low-rank method at about 4.7 million trainable parameters, what WikiSQL accuracy did GPT-3 175B reach?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "GPT-3 (LoRA) 4.7M 73.4 91.7 53.8/29.8/45.9",
+  "notes": "Table 4 row GPT-3 (LoRA) 4.7M; WikiSQL accuracy is the first value, 73.4.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-12",
+  "document": "lora.pdf",
+  "question": "What mathematical construction does the Compacter extension use to parametrize adapter modules?",
+  "answerable": true,
+  "expected_page_numbers": [
+   9
+  ],
+  "evidence_phrase": "parametrizes the adapter layers using Kronecker products",
+  "notes": "Sec 6 (Related Works): Parameter-Efficient Adaptation.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-13",
+  "document": "lora.pdf",
+  "question": "Under the same trainable-parameter budget on GPT-3, which pair of attention weight matrices works best?",
+  "answerable": true,
+  "expected_page_numbers": [
+   10
+  ],
+  "evidence_phrase": "Adapting both Wq and Wv gives the best performance overall",
+  "notes": "Sec 7.1: Table 5 caption.",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-14",
+  "document": "lora.pdf",
+  "question": "What trainable-parameter budget is used to compare which attention weights to adapt, and how big is it in FP16 storage?",
+  "answerable": true,
+  "expected_page_numbers": [
+   10
+  ],
+  "evidence_phrase": "a parameter budget of 18M (roughly 35MB if stored in FP16)",
+  "notes": "Sec 7.1: 18M, about 35MB.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-15",
+  "document": "lora.pdf",
+  "question": "Which two drawbacks of earlier adaptation methods does the conclusion say LoRA avoids?",
+  "answerable": true,
+  "expected_page_numbers": [
+   12
+  ],
+  "evidence_phrase": "neither introduces inference latency nor reduces input sequence length",
+  "notes": "Sec 8 (Conclusion and Future Work).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u01",
+  "document": "lora.pdf",
+  "question": "How much energy, in kilowatt-hours, was consumed to train the LoRA modules on GPT-3 175B?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Training cost is discussed only qualitatively; no energy figure.",
+  "subtype": "a",
+  "search_terms": [
+   "energy",
+   "kilowatt",
+   "carbon"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u02",
+  "document": "lora.pdf",
+  "question": "What score did LoRA achieve on the SuperGLUE benchmark?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "SuperGLUE is only mentioned as a benchmark for DeBERTa; no LoRA result.",
+  "subtype": "a",
+  "search_terms": [
+   "SuperGLUE score",
+   "SuperGLUE results",
+   "LoRA SuperGLUE"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u03",
+  "document": "lora.pdf",
+  "question": "How many Transformer layers does GPT-2 medium have?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Layers are given for GPT-3 (96) but not for GPT-2 medium.",
+  "subtype": "a",
+  "search_terms": [
+   "24 layers",
+   "GPT-2 medium has",
+   "number of layers"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u04",
+  "document": "lora.pdf",
+  "question": "What dropout probability was used when adapting GPT-3 175B?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Dropout is listed for GPT-2 and DeBERTa runs, not for GPT-3 (Table 12).",
+  "subtype": "a",
+  "search_terms": [
+   "GPT-3 dropout",
+   "dropout probability for GPT-3",
+   "dropout rate"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u05",
+  "document": "lora.pdf",
+  "question": "How many random seeds were used to compute the standard deviation for the GPT-3 175B results?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Seed counts are given for RoBERTa, DeBERTa and GPT-2, not for GPT-3.",
+  "subtype": "a",
+  "search_terms": [
+   "seeds for GPT-3",
+   "GPT-3 seeds",
+   "number of seeds"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u06",
+  "document": "lora.pdf",
+  "question": "Why does LoRA add extra inference latency compared with a fully fine-tuned model?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: the paper says LoRA adds no inference latency.",
+  "subtype": "b",
+  "search_terms": [
+   "LoRA adds latency",
+   "extra latency from LoRA",
+   "LoRA increases latency"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "lora-u07",
+  "document": "lora.pdf",
+  "question": "How many documents does RAG retrieve per query when answering Natural Questions?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: retrieval-augmented generation is not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "Natural Questions",
+   "retrieved documents",
+   "Wikipedia dump"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-01",
+  "document": "ddpm.pdf",
+  "question": "From which area of physics do the models draw their inspiration?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "inspired by considerations from nonequilibrium thermodynamics",
+  "notes": "Abstract: origin of the model class.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-02",
+  "document": "ddpm.pdf",
+  "question": "On unconditional CIFAR10, which values of the two standard sample-quality metrics does the paper report as its headline result?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17",
+  "notes": "Abstract: IS 9.46, FID 3.17.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-03",
+  "document": "ddpm.pdf",
+  "question": "How does the introduction describe what a diffusion model is?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "a parameterized Markov chain trained using variational inference to produce samples matching the data after finite time",
+  "notes": "Sec 1 (Introduction): definition of a diffusion model.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-04",
+  "document": "ddpm.pdf",
+  "question": "What does the diffusion process do to an image, in the direction opposite to sampling?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "gradually adds noise to the data in the opposite direction of sampling until signal is destroyed",
+  "notes": "Sec 1 (Introduction): the forward process.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-05",
+  "document": "ddpm.pdf",
+  "question": "How are the divergence terms of the improved training bound evaluated, and what do they replace?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "they can be calculated in a Rao-Blackwellized fashion with closed form expressions instead of high variance Monte Carlo estimates",
+  "notes": "Sec 2 (Background): closed-form KL terms.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-06",
+  "document": "ddpm.pdf",
+  "question": "Why can the term comparing the final noisy sample with the prior be dropped from training?",
+  "answerable": true,
+  "expected_page_numbers": [
+   3
+  ],
+  "evidence_phrase": "the approximate posterior q has no learnable parameters, so LT is a constant during training and can be ignored",
+  "notes": "Sec 3.1 (Forward process and LT).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-07",
+  "document": "ddpm.pdf",
+  "question": "What happened when the authors considered predicting the clean image instead of the noise?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "we found this to lead to worse sample quality early in our experiments",
+  "notes": "Sec 3.2: x0 prediction.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-08",
+  "document": "ddpm.pdf",
+  "question": "Why do the authors fix the chain length at 1000 for every experiment?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "so that the number of neural network evaluations needed during sampling matches previous work",
+  "notes": "Sec 4 (Experiments): choice of T.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-09",
+  "document": "ddpm.pdf",
+  "question": "Which network architecture represents the reverse process?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "we use a U-Net backbone similar to an unmasked PixelCNN++",
+  "notes": "Sec 4 (Experiments): architecture.",
+  "qtype": "method",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-10",
+  "document": "ddpm.pdf",
+  "question": "What FID does the CIFAR10 model get when measured against the held-out split instead of the training images?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "when we compute it with respect to the test set, the score is 5.24",
+  "notes": "Sec 4.1 (Sample quality): test-set FID.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-11",
+  "document": "ddpm.pdf",
+  "question": "What FID did the class-conditional BigGAN model reach on CIFAR10 in the paper's comparison table?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "BigGAN [3] 9.22 14.73",
+  "notes": "Table 1 conditional row for BigGAN; FID is the second value, 14.73.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-12",
+  "document": "ddpm.pdf",
+  "question": "For the CIFAR10 model with the highest-quality samples, what are the rate and distortion in bits per dimension?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "a rate of 1.78 bits/dim and a distortion of 1.97 bits/dim",
+  "notes": "Sec 4.3 (Progressive coding): rate and distortion.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-13",
+  "document": "ddpm.pdf",
+  "question": "What happens if the reverse-process variances are learned instead of fixed?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "leads to unstable training and poorer sample quality compared to fixed variances",
+  "notes": "Sec 4.2: ablation on learned variances.",
+  "qtype": "comparison",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-14",
+  "document": "ddpm.pdf",
+  "question": "In progressive generation, which kind of image content is produced early and which late?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "Large scale image features appear first and details appear last",
+  "notes": "Sec 4.3: progressive generation.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-15",
+  "document": "ddpm.pdf",
+  "question": "Which attribute is not smoothly varied in the CelebA-HQ interpolations?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "smoothly vary attributes such as pose, skin tone, hairstyle, expression and background, but not eyewear",
+  "notes": "Sec 4.4 (Interpolation).",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u01",
+  "document": "ddpm.pdf",
+  "question": "What FID did the model reach on the 256x256 CelebA-HQ dataset?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "FID is reported for CIFAR10 and LSUN only; CelebA-HQ appears in samples and interpolations.",
+  "subtype": "a",
+  "search_terms": [
+   "CelebA-HQ FID",
+   "FID on CelebA-HQ",
+   "CelebA-HQ FID score"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u02",
+  "document": "ddpm.pdf",
+  "question": "What Inception score did the model obtain on LSUN Bedroom?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Inception scores are reported for CIFAR10 only; LSUN gets FID.",
+  "subtype": "a",
+  "search_terms": [
+   "LSUN Inception score",
+   "Inception score on LSUN",
+   "LSUN Bedroom Inception"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u03",
+  "document": "ddpm.pdf",
+  "question": "How many images are in the CelebA-HQ training set used for the experiments?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Dataset sizes are not given; datasets are described as standard.",
+  "subtype": "a",
+  "search_terms": [
+   "30,000",
+   "CelebA-HQ training set",
+   "training images"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u04",
+  "document": "ddpm.pdf",
+  "question": "What FID did the variant that predicts the clean image directly achieve in the ablation?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Sec 3.2 says x0 prediction gave worse early sample quality but gives no numbers; Table 2 has no such row.",
+  "subtype": "a",
+  "search_terms": [
+   "x0 prediction FID",
+   "predicting x0 FID",
+   "FID for x0 prediction"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u05",
+  "document": "ddpm.pdf",
+  "question": "Over how many independent training runs were the standard deviations in the CIFAR10 table computed?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The table shows plus/minus values but the number of runs is not stated.",
+  "subtype": "a",
+  "search_terms": [
+   "random seeds",
+   "independent runs",
+   "number of runs"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u06",
+  "document": "ddpm.pdf",
+  "question": "Why do the authors learn the forward process variances as trainable parameters in their final model?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: the variances are fixed to constants (Sec 3.1 and Sec 4).",
+  "subtype": "b",
+  "search_terms": [
+   "learn the forward process variances",
+   "trainable forward process variances",
+   "learned forward variances"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "ddpm-u07",
+  "document": "ddpm.pdf",
+  "question": "What rank does LoRA use when adapting the query and value matrices of GPT-3?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: low-rank adaptation is not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "LoRA",
+   "rank decomposition",
+   "GPT-3"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-01",
+  "document": "creatine.pdf",
+  "question": "What is the longest duration and highest daily intake of creatine that the abstract says has been shown to be safe?",
+  "answerable": true,
+  "expected_page_numbers": [
+   1
+  ],
+  "evidence_phrase": "short and long-term supplementation (up to 30 g/day for 5 years) is safe and well-tolerated",
+  "notes": "Abstract: 30 g/day for up to 5 years.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-02",
+  "document": "creatine.pdf",
+  "question": "Where is most of the body's creatine stored, and where is the small remainder found?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "skeletal muscle (~95%) with small amounts also found in the brain and testes (~5%)",
+  "notes": "Sec Metabolic role: distribution of body creatine.",
+  "qtype": "definition",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-03",
+  "document": "creatine.pdf",
+  "question": "Where in the body, and from which amino acids, is creatine made when it does not come from food?",
+  "answerable": true,
+  "expected_page_numbers": [
+   2
+  ],
+  "evidence_phrase": "synthesized primarily in the liver and kidneys from arginine and glycine",
+  "notes": "Sec Metabolic role: endogenous synthesis.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-04",
+  "document": "creatine.pdf",
+  "question": "How often and for how many days is the rapid loading protocol taken?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "four times daily for 5–7 days",
+  "notes": "Sec Supplementation protocols: loading schedule.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-05",
+  "document": "creatine.pdf",
+  "question": "What can be taken together with creatine to help muscles hold on to more of it?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "Ingesting creatine with carbohydrate or carbohydrate and protein have been reported to more consistently promote greater creatine retention",
+  "notes": "Sec Supplementation protocols: co-ingestion.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-06",
+  "document": "creatine.pdf",
+  "question": "About how many minutes after swallowing monohydrate does plasma concentration reach its highest point?",
+  "answerable": true,
+  "expected_page_numbers": [
+   4
+  ],
+  "evidence_phrase": "levels of creatine typically peak at about 60 min after oral ingestion of creatine monohydrate",
+  "notes": "Sec Bioavailability: plasma peak.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-07",
+  "document": "creatine.pdf",
+  "question": "Why is creatine sold as a powder instead of a ready-made liquid?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "is the main reason that creatine is sold in solid form",
+  "notes": "Sec Bioavailability: stability in solution.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-08",
+  "document": "creatine.pdf",
+  "question": "How might creatine also improve aerobic capacity, according to the paper's list of ergogenic benefits?",
+  "answerable": true,
+  "expected_page_numbers": [
+   5
+  ],
+  "evidence_phrase": "Possible enhancement of aerobic capacity via greater shuttling of ATP from mitochondria",
+  "notes": "Table 1 (Ergogenic value): bullet on aerobic capacity.",
+  "qtype": "table",
+  "table": true,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-09",
+  "document": "creatine.pdf",
+  "question": "Why do sports governing bodies not prohibit creatine?",
+  "answerable": true,
+  "expected_page_numbers": [
+   6
+  ],
+  "evidence_phrase": "Creatine is found in high amounts in the food supply and therefore its use is not banned by any sport organization",
+  "notes": "Sec Prevalence of use in sport.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-10",
+  "document": "creatine.pdf",
+  "question": "Why does creatine loading cause the body to retain a little extra water?",
+  "answerable": true,
+  "expected_page_numbers": [
+   7
+  ],
+  "evidence_phrase": "creatine monohydrate has osmotic properties that help retain a small amount of water",
+  "notes": "Sec Enhanced tolerance to exercise in the heat: osmotic properties.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-11",
+  "document": "creatine.pdf",
+  "question": "In rodents given creatine before a controlled brain injury, how much was cortical damage reduced?",
+  "answerable": true,
+  "expected_page_numbers": [
+   8
+  ],
+  "evidence_phrase": "ameliorated the extent of cortical damage by 36 to 50%",
+  "notes": "Sec Brain and spinal cord neuroprotection: Sullivan et al.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-12",
+  "document": "creatine.pdf",
+  "question": "In the large neurodegenerative-disease trials reviewed, in which two conditions did creatine give no clinical benefit?",
+  "answerable": true,
+  "expected_page_numbers": [
+   9
+  ],
+  "evidence_phrase": "no clinical benefit on patient outcomes in patients with PD or ALS",
+  "notes": "Sec Neurodegenerative diseases: Bender et al.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-13",
+  "document": "creatine.pdf",
+  "question": "By roughly what percentage can taking the supplement raise the creatine level in the brain?",
+  "answerable": true,
+  "expected_page_numbers": [
+   10
+  ],
+  "evidence_phrase": "creatine supplementation can increase brain creatine content generally by 5 – 15%",
+  "notes": "Sec Aging: brain creatine content.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-14",
+  "document": "creatine.pdf",
+  "question": "Roughly how many studies have been done since creatine became a popular supplement?",
+  "answerable": true,
+  "expected_page_numbers": [
+   11
+  ],
+  "evidence_phrase": "over 1,000 studies have been conducted and billions of servings of creatine have been ingested",
+  "notes": "Sec Safety: over 1,000 studies.",
+  "qtype": "number",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-15",
+  "document": "creatine.pdf",
+  "question": "What does the position stand suggest is the likely purpose of age warnings on creatine product labels?",
+  "answerable": true,
+  "expected_page_numbers": [
+   12
+  ],
+  "evidence_phrase": "perhaps intended to insulate their manufacturers from legal liability",
+  "notes": "Position of the ISSN, item 4: label advisories.",
+  "qtype": "other",
+  "table": false,
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u01",
+  "document": "creatine.pdf",
+  "question": "What is the half-life of creatine in blood plasma?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Plasma creatine peaks at about 60 min (Bioavailability) but no half-life is given.",
+  "subtype": "a",
+  "search_terms": [
+   "half-life",
+   "plasma half-life",
+   "elimination half-life"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u02",
+  "document": "creatine.pdf",
+  "question": "How many players took part in the Greenwood college football study of cramping and injury rates?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The Greenwood study is described (Injury prevention) without a sample size.",
+  "subtype": "a",
+  "search_terms": [
+   "participants in the Greenwood",
+   "Greenwood study participants",
+   "number of football players"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u03",
+  "document": "creatine.pdf",
+  "question": "What daily dose of creatine was given to the marathon runners in the Santos study?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The Santos study is described (Enhanced recovery) as creatine loading; no dose is stated.",
+  "subtype": "a",
+  "search_terms": [
+   "Santos dose",
+   "creatine dose for marathon",
+   "marathon runners received"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u04",
+  "document": "creatine.pdf",
+  "question": "What was the average age of the postmenopausal women in the Chilibeck bone density study?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "The Chilibeck study is described (Aging) without participant ages.",
+  "subtype": "a",
+  "search_terms": [
+   "mean age",
+   "average age",
+   "age of participants"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u05",
+  "document": "creatine.pdf",
+  "question": "By how many percent did creatine supplementation lower cholesterol in the studies cited for older adults?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Aging section says creatine may help lower cholesterol but gives no numbers.",
+  "subtype": "a",
+  "search_terms": [
+   "LDL",
+   "percent reduction in cholesterol",
+   "cholesterol reduction"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u06",
+  "document": "creatine.pdf",
+  "question": "Why does the position stand advise that creatine be restricted to adults over 18?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "False premise: the stand says creatine is acceptable for younger athletes under conditions.",
+  "subtype": "b",
+  "search_terms": [
+   "only for adults",
+   "adults over 18",
+   "only be used by adults"
+  ],
+  "drafted_by": "claude"
+ },
+ {
+  "id": "creatine-u07",
+  "document": "creatine.pdf",
+  "question": "Which optimizer is used to train the denoising U-Net in a diffusion model?",
+  "answerable": false,
+  "expected_page_numbers": [],
+  "evidence_phrase": null,
+  "notes": "Off-topic: machine learning is not discussed in this paper.",
+  "subtype": "c",
+  "search_terms": [
+   "U-Net",
+   "denoising",
+   "optimizer"
+  ],
+  "drafted_by": "claude"
+ }
+]
