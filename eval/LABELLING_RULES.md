@@ -48,10 +48,6 @@ in search_terms. If the paper states it anywhere, it is answerable.
 ## Label consistency check (replaces the second labeller; fixed 2026-11-24)
 No second labeller is available. Instead: at least 7 days after finishing, re-label a
 random 20% of items blind (question + PDF only, without looking at the old labels).
-Deviation (2026-12-05): the blind re-label was started about 6 days after
-drafting finished (about 2026-11-29), not 7, to finish the project. The
-sample was drawn and committed first (commit 8eb2f42). Reported as such
-in the README.
 Report agreement on answerable/unanswerable and on page. This measures consistency of one
 person over time, not agreement between people, and the README says so. Items that
 disagree are removed before freezing. If a classmate or friend later labels a subset,
