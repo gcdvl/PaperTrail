@@ -185,14 +185,22 @@ The set is small and most papers are ML papers, so results carry wide confidence
 
 ### Evaluation set limitations
 - The original set has 66 items on 3 papers. A second set of 110 items on 5 further papers
-  (4 machine-learning papers and 1 nutrition review) is being added, so the paper mix is narrow.
+  (4 machine-learning papers and 1 nutrition review) was added, so the paper mix is narrow.
 - The second set's questions and evidence phrases were drafted with AI assistance. The author checked
   them with a script that verifies each evidence phrase against the extracted text and its chunks,
   plus manual spot-checks against the PDFs.
 - There is no second human labeller. Instead the author re-labels a random 20% blind, at least
   7 days later, and reports that self-consistency (one person over time, not agreement between people).
 - Both sets are small, so every reported rate comes with a confidence interval.
-
+- Re-label check: after drafting, I re-labelled a random sample of 22 of
+the 110 items blind (question and PDF only, fixed seed 2026, at least
+7 days after drafting). This is one person over time, not inter-annotator
+agreement. Answerable/unanswerable agreement was 17/22 (77%, 95% Wilson
+CI 57-90%); page agreement on items we both marked answerable was 10/11.
+In all five answerable/unanswerable disagreements I had marked the item
+unanswerable while the dataset marks it answerable; I did not adjudicate
+which label was right. The six disagreeing items were removed, which may
+make the set slightly easier. Final set: 104 items.
 ---
 
 ## Tests
