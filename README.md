@@ -1,5 +1,7 @@
 # PaperTrail
 
+![tests](https://github.com/gcdvl/PaperTrail/actions/workflows/tests.yml/badge.svg)
+
 Evidence-first question-answering for research papers. Upload a PDF, ask a question in plain English, and receive an answer backed by exact source text passages and 1-based page numbers, or an explicit "not found" refusal when evidence is absent. Reliability and refusal behavior are benchmarked on a labelled test set.
 
 ---
@@ -212,3 +214,24 @@ python -m pytest -q
 ```
 
 Result: **196 passed**, 1 warning.
+
+## Results (pre-registered baseline, run once)
+
+BM25 top-5 + Gemini answerer, 170 questions over 8 papers
+(frozen old set: 66 items; frozen new set: 104 items, tag eval-new-v1).
+Full tables, intervals and limitations: eval/BASELINE_REPORT.md.
+
+| Metric | Combined (95% Wilson interval) |
+|---|---|---|---|
+| Passage R@1 (answerable) | 56/114 (49.1% [40.1%, 58.2%]) | 55/108 (50.9% [41.6%, 60.2%]) | 1/6 (16.7% [3.0%, 56.4%]) |
+| Passage R@3 (answerable) | 83/114 (72.8% [64.0%, 80.1%]) | 82/108 (75.9% [67.1%, 83.0%]) | 1/6 (16.7% [3.0%, 56.4%]) |
+| Passage R@5 (answerable) | 90/114 (79.0% [70.6%, 85.4%]) | 85/108 (78.7% [70.1%, 85.4%]) | 5/6 (83.3% [43.6%, 97.0%]) |
+| Correct Refusal (unanswerable) | 54/56 (96.4% [87.9%, 99.0%]) | 54/56 (96.4% [87.9%, 99.0%]) | 0/0 (N/A) |
+| False Refusal (answerable) | 15/114 (13.2% [8.1%, 20.6%]) | 14/108 (13.0% [7.9%, 20.6%]) | 1/6 (16.7% [3.0%, 56.4%]) |
+| Citation Validity | 101/101 (100.0% [96.3%, 100.0%]) | 96/96 (100.0% [96.2%, 100.0%]) | 5/5 (100.0% [56.5%, 100.0%]) |
+| Parse Failures | 0/170 (0.0% [0.0%, 2.2%]) | 0/164 (0.0% [0.0%, 2.3%]) | 0/6 (0.0% [0.0%, 39.0%]) |
+
+The right passage is often retrieved but not ranked first (R@1 49% vs
+R@5 79%). Old vs new set differences are inconclusive (overlapping
+intervals). See "Evaluation set limitations" for what these numbers
+do not show.
