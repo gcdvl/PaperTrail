@@ -141,7 +141,7 @@ eval/heldout_tables.json      # 15-item table evaluation dataset
 eval/results/                 # Timestamped evaluation run outputs
 papers/attention.pdf          # Attention Is All You Need paper
 papers/bert.pdf               # BERT pre-training research paper
-papers/drs.pdf                # Deep positional encoding (ResNet) paper
+papers/drs.pdf                # Deep Residual Learning for Image Recognition
 scripts/compare_runs.py       # Comparative analysis between retrieval runs
 scripts/run_answer_eval.py    # Answer generation evaluation harness
 scripts/run_eval.py           # Retrieval metric evaluation harness
@@ -173,36 +173,37 @@ tests/test_api_static.py      # Tests for static HTML delivery
 
 - **Volatile Storage**: Documents reside in an in-memory store and do not persist across server restarts.
 - **Local Single-Process Demo**: Designed without user authentication or rate-limiting per client; not intended for public deployment without an API gateway.
-- **Evaluation Scope**: System tested and benchmarked across 3 academic papers.
+- **Evaluation Scope**: System tested and benchmarked across 8 papers (3 original, 5 added).
 - **Retrieval Ceiling**: Passage Recall@5 is approximately 73.3%, meaning certain answerable queries are refused because relevant text ranks outside the top 5 (for instance, the base Transformer model's attention heads count in `attention.pdf`).(73.3% is the automated phrase-match metric; a manual audit in MILESTONE_5_REPORT.md found supporting text in the top 5 for at least 38 of 45 answerable items.)
 - **Table Flattening**: PyMuPDF flattens two-dimensional table structures into sequential text streams, which can dissociate row headers from column values.
 - **Free-Tier LLM Quotas**: Gemini free-tier keys have strict rate limits; concurrent queries may return HTTP 503.
 - **Offline Judge**: The Milestone 6 verification engine is an evaluation diagnostic and is not wired into the live API serving path.
 - **Digital PDF Requirement**: Image-only scans without OCR text layers yield empty text (`has_text = False`).
 
-- **The new evaluation set (5 additional papers, 110 items) was drafted with AI assistance and
-verified by the author with a checker that tests evidence phrases against the extracted text.
-There is no second human labeller; a single-labeller consistency check is used instead.
-The set is small and most papers are ML papers, so results carry wide confidence intervals.
 
 ### Evaluation set limitations
-- The original set has 66 items on 3 papers. A second set of 110 items on 5 further papers
-  (4 machine-learning papers and 1 nutrition review) was added, so the paper mix is narrow.
-- The second set's questions and evidence phrases were drafted with AI assistance. The author checked
-  them with a script that verifies each evidence phrase against the extracted text and its chunks,
-  plus manual spot-checks against the PDFs.
-- There is no second human labeller. Instead the author re-labels a random 20% blind, at least
-  7 days later, and reports that self-consistency (one person over time, not agreement between people).
-- Both sets are small, so every reported rate comes with a confidence interval.
-- Re-label check: after drafting, I re-labelled a random sample of 22 of
-the 110 items blind (question and PDF only, fixed seed 2026, at least
-7 days after drafting). This is one person over time, not inter-annotator
-agreement. Answerable/unanswerable agreement was 17/22 (77%, 95% Wilson
-CI 57-90%); page agreement on items we both marked answerable was 10/11.
-In all five answerable/unanswerable disagreements I had marked the item
-unanswerable while the dataset marks it answerable; I did not adjudicate
-which label was right. The six disagreeing items were removed, which may
-make the set slightly easier. Final set: 104 items.
+
+- The original set has 66 items on 3 papers. A second set was drafted
+  with 110 items on 5 further papers (4 machine-learning papers and 1
+  nutrition review), so the paper mix is narrow. After the blind
+  re-label below, 104 items remain.
+- The second set's questions and evidence phrases were drafted with AI
+  assistance. The author checked them with a script that verifies each
+  evidence phrase against the extracted text and its chunks, plus manual
+  spot-checks against the PDFs.
+- There is no second human labeller. Instead, at least 7 days after
+  drafting, the author re-labelled a random 22 of the 110 items blind
+  (question and PDF only, fixed seed 2026). This is one person over time,
+  not agreement between people. Answerable/unanswerable agreement was
+  17/22 (77%, 95% Wilson CI 57-90%); page agreement on items both
+  marked answerable was 10/11. In all five answerable/unanswerable
+  disagreements the author had marked the item unanswerable while the
+  dataset marks it answerable; which label was right was not adjudicated.
+  The six disagreeing items were removed, which may make the set slightly
+  easier.
+- Both sets are small, so every reported rate comes with a confidence
+  interval.
+
 ---
 
 ## Tests
@@ -213,23 +214,22 @@ Test suite runs completely offline without network access:
 python -m pytest -q
 ```
 
-Result: **196 passed**, 1 warning.
+Result: **237 passed**, 1 warning.
 
 ## Results (pre-registered baseline, run once)
 
 BM25 top-5 + Gemini answerer, 170 questions over 8 papers
-(frozen old set: 66 items; frozen new set: 104 items, tag eval-new-v1).
+(frozen old set: 66 items and eval/new/dataset_new.json (104 items, tag eval-new-v1); frozen new set: 104 items, tag eval-new-v1).
 Full tables, intervals and limitations: eval/BASELINE_REPORT.md.
 
-| Metric | Combined (95% Wilson interval) |
+| Metric | Old set (66) | New set (104) | Combined (170) |
 |---|---|---|---|
-| Passage R@1 (answerable) | 56/114 (49.1% [40.1%, 58.2%]) | 55/108 (50.9% [41.6%, 60.2%]) | 1/6 (16.7% [3.0%, 56.4%]) |
-| Passage R@3 (answerable) | 83/114 (72.8% [64.0%, 80.1%]) | 82/108 (75.9% [67.1%, 83.0%]) | 1/6 (16.7% [3.0%, 56.4%]) |
-| Passage R@5 (answerable) | 90/114 (79.0% [70.6%, 85.4%]) | 85/108 (78.7% [70.1%, 85.4%]) | 5/6 (83.3% [43.6%, 97.0%]) |
-| Correct Refusal (unanswerable) | 54/56 (96.4% [87.9%, 99.0%]) | 54/56 (96.4% [87.9%, 99.0%]) | 0/0 (N/A) |
-| False Refusal (answerable) | 15/114 (13.2% [8.1%, 20.6%]) | 14/108 (13.0% [7.9%, 20.6%]) | 1/6 (16.7% [3.0%, 56.4%]) |
-| Citation Validity | 101/101 (100.0% [96.3%, 100.0%]) | 96/96 (100.0% [96.2%, 100.0%]) | 5/5 (100.0% [56.5%, 100.0%]) |
-| Parse Failures | 0/170 (0.0% [0.0%, 2.2%]) | 0/164 (0.0% [0.0%, 2.3%]) | 0/6 (0.0% [0.0%, 39.0%]) |
+| Passage R@1 (answerable) | 20/45, 44.4% [30.9, 58.8] | 36/69, 52.2% [40.6, 63.5] | 56/114, 49.1% [40.1, 58.2] |
+| Passage R@3 (answerable) | 32/45, 71.1% [56.6, 82.3] | 51/69, 73.9% [62.5, 82.8] | 83/114, 72.8% [64.0, 80.1] |
+| Passage R@5 (answerable) | 33/45, 73.3% [59.0, 84.0] | 57/69, 82.6% [72.0, 89.8] | 90/114, 79.0% [70.6, 85.4] |
+| Correct refusal (unanswerable) | 19/21, 90.5% [71.1, 97.4] | 35/35, 100% [90.1, 100] | 54/56, 96.4% [87.9, 99.0] |
+| False refusal (answerable) | 7/45, 15.6% [7.8, 28.8] | 8/69, 11.6% [6.0, 21.2] | 15/114, 13.2% [8.1, 20.6] |
+| Citation validity (answered) | 40/40, 100% [91.2, 100] | 61/61, 100% [94.1, 100] | 101/101, 100% [96.3, 100] |
 
 The right passage is often retrieved but not ranked first (R@1 49% vs
 R@5 79%). Old vs new set differences are inconclusive (overlapping
